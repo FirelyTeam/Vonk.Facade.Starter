@@ -13,7 +13,8 @@ namespace Visi.Repository
 {
     public class ResourceMapper
     {
-        // The offset of the times in the ViSi database. Change to your local offset.
+        // The fixed offset of the times in the ViSi database. Change to the offset your database uses.
+        // Daylight saving time is not followed: if your database holds local times in a zone that has it, use a TimeZoneInfo instead.
         private static readonly TimeSpan DatabaseOffset = TimeSpan.FromHours(2);
 
         // Mappings from ViSi model to FHIR resources 

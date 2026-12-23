@@ -14,6 +14,9 @@ dotnet restore .\Vonk.Facade.Starter.slnx
 
 dotnet build .\Vonk.Facade.Starter.slnx --configuration $configuration
 
+# Stop here, so a failed build does not remove the previous publication
+If ($LASTEXITCODE -ne 0) { Pop-Location; exit $LASTEXITCODE }
+
 If ($publicationDir -ne "")
 {
     #remove the old publication directory

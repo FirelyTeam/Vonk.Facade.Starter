@@ -21,4 +21,4 @@ stages:
          vmImage: ubuntu-latest
       restoreDependencies: true
       useVersionSuffix: false 
-      runTests: false # this repo has no test project
+      failOnNoTests: false # this repo has no test project; if you add one (*Tests/*Tests.csproj), it is run automatically
