@@ -13,6 +13,9 @@ namespace Visi.Repository
 {
     public class ResourceMapper
     {
+        // The offset of the times in the ViSi database. Change to your local offset.
+        private static readonly TimeSpan DatabaseOffset = TimeSpan.FromHours(2);
+
         // Mappings from ViSi model to FHIR resources 
 
         public IResource MapPatient(ViSiPatient source)
@@ -37,7 +40,7 @@ namespace Visi.Repository
             {
                 Id = bp.Id.ToString(),
                 Subject = new ResourceReference($"Patient/{bp.PatientId}"),
-                Effective = new FhirDateTime(new DateTimeOffset(bp.MeasuredAt, TimeSpan.FromHours(2))), //Change to your local offset.
+                Effective = new FhirDateTime(new DateTimeOffset(bp.MeasuredAt, DatabaseOffset)),
                 Status = ObservationStatus.Final
             };
             observation.Category.Add(new CodeableConcept("http://hl7.org/fhir/observation-category", "vital-signs", "Vital Signs"));
@@ -87,7 +90,11 @@ namespace Visi.Repository
                 visiBloodPressure.Id = int.Parse(source.Id);
 
             visiBloodPressure.PatientId = int.Parse(new ResourceIdentity(fhirObservation.Subject.Reference).Id);
-            visiBloodPressure.MeasuredAt = Convert.ToDateTime(((FhirDateTime)fhirObservation.Effective).ToString());
+            var measuredAt = Convert.ToDateTime(((FhirDateTime)fhirObservation.Effective).ToString());
+            // Convert.ToDateTime returns the local time of this machine if the input has an offset
+            visiBloodPressure.MeasuredAt = measuredAt.Kind == DateTimeKind.Local
+                ? new DateTimeOffset(measuredAt).ToOffset(DatabaseOffset).DateTime
+                : measuredAt;
 
             var systolicComponent = fhirObservation.Component.Find(c => c.Code.Coding.Exists(coding => coding.Code == "8480-6"));
             var diastolicComponent = fhirObservation.Component.Find(c => c.Code.Coding.Exists(coding => coding.Code == "8462-4"));
