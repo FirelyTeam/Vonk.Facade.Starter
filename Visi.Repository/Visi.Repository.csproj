@@ -1,9 +1,10 @@
 ﻿<Project Sdk="Microsoft.NET.Sdk">
 
-  <Import Project="..\Facade.props" />
-  
   <PropertyGroup>
-    <TargetFramework>net8.0</TargetFramework>
+    <TargetFramework>net10.0</TargetFramework>
+    <FirelyServerVersion>6.12.0</FirelyServerVersion>
+    <FirelySDKVersion>6.9.0</FirelySDKVersion>
+    <EFCoreVersion>10.0.10</EFCoreVersion>
   </PropertyGroup>
 
   <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug|AnyCPU'">
@@ -22,6 +23,8 @@
     <PackageReference Include="Vonk.Facade.Relational" Version="$(FirelyServerVersion)" />
 <!--    <PackageReference Include="Hl7.Fhir.Specification.STU3" Version="$(FirelySDKVersion)" /> -->
     <PackageReference Include="Hl7.Fhir.Specification.R4" Version="$(FirelySDKVersion)" />
+    <!-- Not used directly: replaces the version with known vulnerabilities that EF Core SqlServer pulls in. Remove when EF Core brings a fixed version. -->
+    <PackageReference Include="System.Security.Cryptography.Pkcs" Version="10.0.13" />
   </ItemGroup>
 
 </Project>

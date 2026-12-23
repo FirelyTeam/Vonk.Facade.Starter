@@ -14,10 +14,11 @@ stages:
   jobs:
   - template: build.yml@templates  # Template reference
     parameters:
-      dotNetCoreVersion: '8.0.x'
+      dotNetCoreVersion: '10.0.x'
       nuGetServiceConnections: GitHub_FirelyTeams_NuGetFeed
       nuGetSources: --source https://nuget.pkg.github.com/FirelyTeam/index.json
       pool:
          vmImage: ubuntu-latest
       restoreDependencies: true
       useVersionSuffix: false 
+      failOnNoTests: false # this repo has no test project; if you add one (*Tests/*Tests.csproj), it is run automatically
